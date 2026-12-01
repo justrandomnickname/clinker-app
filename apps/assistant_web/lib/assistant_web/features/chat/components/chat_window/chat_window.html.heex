@@ -15,11 +15,11 @@
         <article
           :for={card <- cards(message)}
           id={"shown-#{message.id}-#{card["slug"]}"}
-          class="flex w-full items-center gap-figma-lg rounded-bttn-md bg-brand px-figma-md py-figma-lg text-secondary shadow-message lg:w-fit lg:items-start"
+          class="flex w-full items-center gap-figma-lg rounded-bttn-md bg-brand px-figma-md py-figma-lg text-secondary shadow-message lg:w-fit"
         >
-          <div class="flex min-w-0 flex-1 flex-col gap-figma-md lg:flex-none">
-            <div class="flex min-w-0 items-center gap-figma-lg lg:h-11 lg:py-figma-sm">
-              <p class="min-w-0 text-figma-md font-bold">{heading(card)}</p>
+          <div class="flex min-w-0 flex-1 flex-col gap-figma-md lg:w-card-title lg:flex-none">
+            <div class="flex w-full items-center justify-between py-figma-sm">
+              <p class="min-w-0 flex-1 break-words text-figma-md font-bold">{heading(card)}</p>
               <div class="hidden shrink-0 lg:block">
                 <CircleButton.circle_button
                   variant="Proceed"

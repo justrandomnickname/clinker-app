@@ -101,6 +101,10 @@
   width: 600px;
 }
 
+@utility w-card-title {
+  width: 290px;
+}
+
 @utility w-actions {
   width: 320px;
 }

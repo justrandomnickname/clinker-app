@@ -583,6 +583,9 @@
   .tracking-bttn {
     letter-spacing: 0.96px;
   }
+  .break-words {
+    overflow-wrap: break-word;
+  }
   .whitespace-nowrap {
     white-space: nowrap;
   }
@@ -675,9 +678,9 @@
       height: calc(var(--spacing) * 8);
     }
   }
-  .lg\:h-11 {
+  .lg\:w-card-title {
     @media (width >= 64rem) {
-      height: calc(var(--spacing) * 11);
+      width: 290px;
     }
   }
   .lg\:w-chat {
@@ -700,11 +703,6 @@
       flex: none;
     }
   }
-  .lg\:items-start {
-    @media (width >= 64rem) {
-      align-items: flex-start;
-    }
-  }
   .lg\:gap-figma-lg {
     @media (width >= 64rem) {
       gap: var(--figma-spacing-lg);
@@ -723,11 +721,6 @@
   .lg\:px-figma-lg {
     @media (width >= 64rem) {
       padding-inline: var(--figma-spacing-lg);
-    }
-  }
-  .lg\:py-figma-sm {
-    @media (width >= 64rem) {
-      padding-block: var(--figma-spacing-sm);
     }
   }
   .lg\:pt-figma-md {
