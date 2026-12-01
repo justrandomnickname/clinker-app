@@ -87,6 +87,10 @@ defmodule AssistantWeb.Features.Chat.Pages.ChatLive.Screen do
     put_messages(socket, Log.turn(message_list(socket), user, assistant))
   end
 
+  def deliver(socket, {:cards, %{id: id, cards: cards}}) when is_binary(cards) do
+    put_messages(socket, Log.attach(message_list(socket), id, cards))
+  end
+
   def deliver(socket, {:partial, partial}) do
     current = message_list(socket)
     messages = Log.partial(current, partial)

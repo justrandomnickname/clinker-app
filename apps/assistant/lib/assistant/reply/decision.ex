@@ -164,7 +164,7 @@ defmodule Assistant.Reply.Decision do
   end
 
   defp succeed(state) do
-    if state.new_text == "" and state.new_thinking == "" do
+    if state.new_text == "" and state.new_thinking == "" and not state.cards_shown do
       fail(state, :empty_response)
     else
       state = state |> Map.put(:dirty, true) |> Delivery.flush_now() |> Delivery.usage_commit()
@@ -261,6 +261,12 @@ defmodule Assistant.Reply.Decision do
     end)
   end
 
+  defp perform({"list_cards", args}, state) do
+    result = safe_call("list_cards", args)
+    state = remember_cards(state, args, result)
+    {function_response("list_cards", Cards.pack(result)), state}
+  end
+
   defp perform({"get_card", _args}, %{card_opens: opens} = state) when opens >= 3 do
     {function_response("get_card", %{
        "ok" => false,
@@ -272,6 +278,24 @@ defmodule Assistant.Reply.Decision do
     state = if name == "get_card", do: %{state | card_opens: state.card_opens + 1}, else: state
     {function_response(name, Cards.pack(safe_call(name, args))), state}
   end
+
+  defp remember_cards(%{turn_id: id} = state, args, {:ok, _}) when is_integer(id) do
+    case Cards.shown(list_tags(args)) do
+      {:ok, [_ | _] = cards} ->
+        json = Journal.append_cards(id, cards)
+        Delivery.publish(state.chat_id, {:cards, %{id: id, cards: json}})
+        %{state | cards_shown: true}
+
+      _ ->
+        state
+    end
+  end
+
+  defp remember_cards(state, _args, _result), do: state
+
+  defp list_tags(%{"tags" => tags}) when is_list(tags), do: tags
+  defp list_tags(%{tags: tags}) when is_list(tags), do: tags
+  defp list_tags(_), do: []
 
   defp function_response(name, payload) when is_binary(name) and is_map(payload) do
     %{"functionResponse" => %{"name" => name, "response" => payload}}

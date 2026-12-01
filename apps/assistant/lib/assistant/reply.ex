@@ -95,6 +95,7 @@ defmodule Assistant.Reply do
       tool_log: [],
       base_contents: nil,
       card_opens: 0,
+      cards_shown: false,
       tool_rounds: 0
     }
   end

@@ -11,11 +11,49 @@
       ]}
     >
       <div :if={message.role == "user"} class="whitespace-pre-wrap">{message.content}</div>
-      <Markdown.markdown
-        :if={message.role != "user"}
-        source={message.content}
-        class="chat-copy w-full"
-      />
+      <div :if={message.role != "user"} class="flex w-full flex-col items-start gap-chat">
+        <article
+          :for={card <- cards(message)}
+          id={"shown-#{message.id}-#{card["slug"]}"}
+          class="flex w-full items-center gap-figma-lg rounded-bttn-md bg-brand px-figma-md py-figma-lg text-secondary shadow-message lg:w-fit lg:items-start"
+        >
+          <div class="flex min-w-0 flex-1 flex-col gap-figma-md lg:flex-none">
+            <div class="flex min-w-0 items-center gap-figma-lg lg:h-11 lg:py-figma-sm">
+              <p class="min-w-0 text-figma-md font-bold">{heading(card)}</p>
+              <div class="hidden shrink-0 lg:block">
+                <CircleButton.circle_button
+                  variant="Proceed"
+                  navigate={card["link"]}
+                  aria-label="Открыть карточку"
+                />
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-figma-sm">
+              <span
+                :for={tag <- card["tags"] || []}
+                class="rounded-bttn-md bg-white px-figma-sm text-figma-sm font-bold"
+              >
+                {tag}
+              </span>
+            </div>
+            <p :if={card["preview"] not in [nil, ""]} class="line-clamp-2 text-figma-sm">
+              {card["preview"]}
+            </p>
+          </div>
+          <div class="shrink-0 lg:hidden">
+            <CircleButton.circle_button
+              variant="Proceed"
+              navigate={card["link"]}
+              aria-label="Открыть карточку"
+            />
+          </div>
+        </article>
+        <Markdown.markdown
+          :if={message.content != ""}
+          source={message.content}
+          class="chat-copy w-full"
+        />
+      </div>
     </article>
   </.async_result>
 </div>

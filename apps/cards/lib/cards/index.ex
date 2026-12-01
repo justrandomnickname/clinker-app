@@ -28,7 +28,24 @@ defmodule Cards.Index do
         title: card.title,
         tags: card.tags,
         source: card.source,
-        broken: card.broken
+        broken: card.broken,
+        link: link(slug)
+      }
+    end)
+  end
+
+  def shown(cards, by_tag, tags) do
+    cards
+    |> slugs(by_tag, tags)
+    |> Enum.map(fn slug ->
+      card = Map.fetch!(cards, slug)
+
+      %{
+        slug: slug,
+        title: card.title,
+        tags: card.tags,
+        link: link(slug),
+        preview: card.preview
       }
     end)
   end
@@ -89,14 +106,15 @@ defmodule Cards.Index do
             source: fields.source,
             outgoing: Document.links(fields.body),
             broken: false,
-            blob: blob
+            blob: blob,
+            preview: clip(fields.body)
           }
         else
           broken(fields, blob)
         end
 
       :error ->
-        %{title: nil, tags: [], source: nil, outgoing: [], broken: true, blob: blob}
+        %{title: nil, tags: [], source: nil, outgoing: [], broken: true, blob: blob, preview: ""}
     end
   end
 
@@ -107,9 +125,24 @@ defmodule Cards.Index do
       source: fields.source,
       outgoing: [],
       broken: true,
-      blob: blob
+      blob: blob,
+      preview: clip(fields.body)
     }
   end
+
+  defp link(slug), do: "/cards/" <> slug
+
+  defp clip(body) when is_binary(body) do
+    text = body |> String.replace(~r/\s+/u, " ") |> String.trim()
+
+    if String.length(text) <= 80 do
+      text
+    else
+      text |> String.slice(0, 80) |> String.trim_trailing() |> Kernel.<>("...")
+    end
+  end
+
+  defp clip(_), do: ""
 
   defp incoming(cards, slug) do
     cards

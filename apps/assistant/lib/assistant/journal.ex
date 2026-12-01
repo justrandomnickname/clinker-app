@@ -173,6 +173,17 @@ defmodule Assistant.Journal do
     |> Repo.update_all(set: [content: content, thinking: thinking, updated_at: now()])
   end
 
+  def append_cards(id, cards) when is_integer(id) and is_list(cards) do
+    message = Repo.get!(Message, id)
+    merged = decode_cards(message.cards) ++ Enum.map(cards, &screen_card/1)
+    json = Jason.encode!(merged)
+
+    from(m in Message, where: m.id == ^id)
+    |> Repo.update_all(set: [cards: json, updated_at: now()])
+
+    json
+  end
+
   def finish(id, status, content, thinking) when status in ["complete", "interrupted"] do
     from(m in Message, where: m.id == ^id and m.status == "partial")
     |> Repo.update_all(
@@ -216,6 +227,25 @@ defmodule Assistant.Journal do
 
     spent
   end
+
+  defp screen_card(card) do
+    %{
+      "slug" => card.slug,
+      "title" => card.title,
+      "tags" => card.tags,
+      "link" => card.link,
+      "preview" => Map.get(card, :preview, "")
+    }
+  end
+
+  defp decode_cards(json) when is_binary(json) do
+    case Jason.decode(json) do
+      {:ok, list} when is_list(list) -> list
+      _ -> []
+    end
+  end
+
+  defp decode_cards(_), do: []
 
   defp provider_row, do: Repo.one(from(p in Provider, limit: 1))
 

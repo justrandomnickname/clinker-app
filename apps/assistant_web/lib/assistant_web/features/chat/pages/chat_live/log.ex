@@ -19,6 +19,12 @@ defmodule AssistantWeb.Features.Chat.Pages.ChatLive.Log do
     merged ++ Enum.filter(live, &(&1.id not in known))
   end
 
+  def attach(messages, id, cards) when is_list(messages) and is_binary(cards) do
+    Enum.map(messages, fn message ->
+      if message.id == id, do: %{message | cards: cards}, else: message
+    end)
+  end
+
   def partial(messages, %{id: id, content: content, status: status}) do
     Enum.map(messages, fn message ->
       if message.id == id do

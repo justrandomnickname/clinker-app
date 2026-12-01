@@ -19,6 +19,10 @@ defmodule Cards do
     GenServer.call(__MODULE__, {:list, Rules.clean_tags(tags)}, 60_000)
   end
 
+  def shown(tags) when is_list(tags) do
+    GenServer.call(__MODULE__, {:shown, Rules.clean_tags(tags)}, 60_000)
+  end
+
   def get(slug) when is_binary(slug) do
     if Rules.token?(slug) do
       GenServer.call(__MODULE__, {:get, slug}, 60_000)
@@ -78,6 +82,14 @@ defmodule Cards do
   end
 
   def handle_call({:list, _tags}, _from, state) do
+    {:reply, {:error, :unavailable}, state}
+  end
+
+  def handle_call({:shown, tags}, _from, %{status: :ready} = state) do
+    {:reply, {:ok, Index.shown(state.cards, state.by_tag, tags)}, state}
+  end
+
+  def handle_call({:shown, _tags}, _from, state) do
     {:reply, {:error, :unavailable}, state}
   end
 

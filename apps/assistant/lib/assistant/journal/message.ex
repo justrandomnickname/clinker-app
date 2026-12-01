@@ -7,6 +7,7 @@ defmodule Assistant.Journal.Message do
     field :role, :string
     field :content, :string, default: ""
     field :thinking, :string, default: ""
+    field :cards, :string, default: "[]"
     field :status, :string
     field :prompt_tokens, :integer, default: 0
     field :eval_tokens, :integer, default: 0
