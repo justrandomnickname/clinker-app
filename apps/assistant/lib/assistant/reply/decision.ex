@@ -280,7 +280,19 @@ defmodule Assistant.Reply.Decision do
   end
 
   defp remember_cards(%{turn_id: id} = state, args, {:ok, _}) when is_integer(id) do
-    case Cards.shown(list_tags(args)) do
+    case list_tags(args) do
+      [] ->
+        state
+
+      tags ->
+        show_cards(state, id, tags)
+    end
+  end
+
+  defp remember_cards(state, _args, _result), do: state
+
+  defp show_cards(state, id, tags) do
+    case Cards.shown(tags) do
       {:ok, [_ | _] = cards} ->
         json = Journal.append_cards(id, cards)
         Delivery.publish(state.chat_id, {:cards, %{id: id, cards: json}})
@@ -290,8 +302,6 @@ defmodule Assistant.Reply.Decision do
         state
     end
   end
-
-  defp remember_cards(state, _args, _result), do: state
 
   defp list_tags(%{"tags" => tags}) when is_list(tags), do: tags
   defp list_tags(%{tags: tags}) when is_list(tags), do: tags
