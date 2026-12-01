@@ -53,6 +53,16 @@ defmodule AssistantWeb.RouterTest do
     assert json_response(post_json("/api/chat", %{prompt: 1}), 400)["error"] =~ "prompt"
   end
 
+  test "mcp get with event-stream is method not allowed" do
+    conn =
+      build_conn()
+      |> put_req_header("accept", "text/event-stream")
+      |> get("/mcp")
+
+    assert conn.status == 405
+    assert get_resp_header(conn, "allow") == ["POST"]
+  end
+
   test "an empty mcp token closes the entrance" do
     conn = mcp_post(%{"jsonrpc" => "2.0", "id" => 1, "method" => "tools/list"}, nil)
     assert conn.status == 401

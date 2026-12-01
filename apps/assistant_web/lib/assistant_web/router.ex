@@ -16,10 +16,6 @@ defmodule AssistantWeb.Router do
     plug(:accepts, ["json"])
   end
 
-  pipeline :mcp do
-    plug(:accepts, ["json"])
-  end
-
   scope "/", AssistantWeb do
     pipe_through(:browser)
 
@@ -33,9 +29,7 @@ defmodule AssistantWeb.Router do
   end
 
   scope "/", AssistantWeb do
-    pipe_through(:mcp)
-
-    post("/mcp", McpController, :call)
+    post("/mcp", McpController, :rpc)
     get("/mcp", McpController, :method_not_allowed)
     delete("/mcp", McpController, :method_not_allowed)
   end

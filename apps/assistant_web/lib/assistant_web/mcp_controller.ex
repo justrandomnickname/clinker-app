@@ -4,7 +4,7 @@ defmodule AssistantWeb.McpController do
   @protocol "2025-06-18"
   @supported ~w(2025-03-26 2025-06-18)
 
-  def call(conn, _params) do
+  def rpc(conn, _params) do
     case authorize(conn) do
       :ok -> dispatch(conn, conn.body_params)
       :closed -> unauthorized(conn)
@@ -13,15 +13,9 @@ defmodule AssistantWeb.McpController do
   end
 
   def method_not_allowed(conn, _params) do
-    case authorize(conn) do
-      :ok ->
-        conn
-        |> put_resp_header("allow", "POST")
-        |> send_resp(405, "")
-
-      _ ->
-        unauthorized(conn)
-    end
+    conn
+    |> put_resp_header("allow", "POST")
+    |> send_resp(405, "")
   end
 
   defp dispatch(conn, %{"jsonrpc" => "2.0", "method" => method} = message) when is_binary(method) do
