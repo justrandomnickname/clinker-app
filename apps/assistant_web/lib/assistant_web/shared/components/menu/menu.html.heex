@@ -1,0 +1,16 @@
+<aside
+  :if={@open}
+  id={@id}
+  class="fixed inset-safe-top z-20 flex flex-col gap-figma-lg overflow-y-auto bg-brand pb-safe lg:hidden"
+>
+  <div class="flex w-full shrink-0 items-start justify-end gap-figma-xl bg-white px-figma-lg py-figma-xl">
+    {render_slot(@actions)}
+    <CircleButton.circle_button
+      id="close-menu"
+      variant="Close"
+      aria-label="Закрыть"
+      phx-click="close_menu"
+    />
+  </div>
+   {render_slot(@inner_block)}
+</aside>

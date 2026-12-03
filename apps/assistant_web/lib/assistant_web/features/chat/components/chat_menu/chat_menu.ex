@@ -1,7 +1,7 @@
 defmodule AssistantWeb.Features.Chat.Components.ChatMenu do
   use Phoenix.Component
 
-  alias AssistantWeb.Shared.Components.CircleButton
+  alias AssistantWeb.Shared.Components.{CircleButton, Menu}
   alias Phoenix.LiveView.AsyncResult
 
   embed_templates("chat_menu*")

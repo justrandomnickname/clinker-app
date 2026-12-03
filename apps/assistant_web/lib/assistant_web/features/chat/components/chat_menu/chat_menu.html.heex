@@ -1,26 +1,14 @@
-<aside
-  :if={@open}
-  id="chat-menu"
-  class="fixed inset-safe-top z-20 flex flex-col gap-figma-lg overflow-y-auto bg-brand pb-safe lg:hidden"
->
-  <div class="flex w-full shrink-0 items-start justify-end gap-figma-xl bg-white px-figma-lg py-figma-xl">
+<Menu.menu id="chat-menu" open={@open}>
+  <:actions>
     <CircleButton.circle_button
       id="switch-context"
       variant="Switch-Context"
       aria-label="Контекст"
       phx-click="open_context_modal"
     />
-    <CircleButton.circle_button
-      id="close-menu"
-      variant="Close"
-      aria-label="Закрыть"
-      phx-click="close_menu"
-    />
-  </div>
-  
+  </:actions>
   <.async_result :let={chats} assign={@chats}>
     <:failed>Не удалось прочитать чаты</:failed>
-    
     <div :for={chat <- chats} class="flex w-full items-center justify-between px-figma-lg">
       <button
         type="button"
@@ -31,7 +19,6 @@
       >
         {chat.title}
       </button>
-      
       <button
         type="button"
         id={"menu-delete-chat-#{chat.id}"}
@@ -45,7 +32,6 @@
       </button>
     </div>
   </.async_result>
-  
   <div class="flex w-full items-center justify-center p-figma-lg">
     <CircleButton.circle_button
       id="menu-add"
@@ -54,4 +40,4 @@
       phx-click="new_chat"
     />
   </div>
-</aside>
+</Menu.menu>

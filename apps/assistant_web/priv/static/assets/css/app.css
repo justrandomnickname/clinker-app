@@ -39,6 +39,8 @@
     --text-figma-sm--line-height: 20px;
     --text-figma-md: 16px;
     --text-figma-md--line-height: 26px;
+    --text-figma-lg: 20px;
+    --text-figma-lg--line-height: 33px;
     --shadow-actions: 0 -2px 8px rgb(0 0 0 / 25%);
     --glass-blur: 4px;
     --glass-light: 35%;
@@ -241,23 +243,8 @@
   .z-30 {
     z-index: 30;
   }
-  .mx-2 {
-    margin-inline: calc(var(--spacing) * 2);
-  }
   .mx-auto {
     margin-inline: auto;
-  }
-  .mt-3 {
-    margin-top: calc(var(--spacing) * 3);
-  }
-  .mt-4 {
-    margin-top: calc(var(--spacing) * 4);
-  }
-  .mt-6 {
-    margin-top: calc(var(--spacing) * 6);
-  }
-  .ml-2 {
-    margin-left: calc(var(--spacing) * 2);
   }
   .line-clamp-2 {
     overflow: hidden;
@@ -301,9 +288,6 @@
   .h-full {
     height: 100%;
   }
-  .h-safe {
-    height: calc(100dvh - env(safe-area-inset-top, 0px));
-  }
   .max-h-32 {
     max-height: calc(var(--spacing) * 32);
   }
@@ -319,9 +303,6 @@
   .min-h-full {
     min-height: 100%;
   }
-  .w-72 {
-    width: calc(var(--spacing) * 72);
-  }
   .w-actions {
     width: 320px;
   }
@@ -333,9 +314,6 @@
   }
   .w-menu {
     width: 328px;
-  }
-  .max-w-2xl {
-    max-width: var(--container-2xl);
   }
   .max-w-sm {
     max-width: var(--container-sm);
@@ -376,9 +354,6 @@
   .justify-end {
     justify-content: flex-end;
   }
-  .gap-1 {
-    gap: calc(var(--spacing) * 1);
-  }
   .gap-2 {
     gap: calc(var(--spacing) * 2);
   }
@@ -408,9 +383,6 @@
   .overflow-y-auto {
     overflow-y: auto;
   }
-  .rounded {
-    border-radius: 0.25rem;
-  }
   .rounded-bttn-lg {
     border-radius: var(--radius-bttn-lg);
   }
@@ -434,15 +406,8 @@
     border-style: var(--tw-border-style);
     border-width: 0px;
   }
-  .border-r {
-    border-right-style: var(--tw-border-style);
-    border-right-width: 1px;
-  }
   .border-\[\#ccc\] {
     border-color: #ccc;
-  }
-  .border-line {
-    border-color: var(--color-line);
   }
   .bg-actions {
     background-color: var(--color-brand-tint-25);
@@ -481,12 +446,6 @@
   .p-figma-sm {
     padding: var(--figma-spacing-sm);
   }
-  .px-2 {
-    padding-inline: calc(var(--spacing) * 2);
-  }
-  .px-3 {
-    padding-inline: calc(var(--spacing) * 3);
-  }
   .px-4 {
     padding-inline: calc(var(--spacing) * 4);
   }
@@ -508,9 +467,6 @@
   .px-figma-xxl {
     padding-inline: var(--figma-spacing-xxl);
   }
-  .py-2 {
-    padding-block: calc(var(--spacing) * 2);
-  }
   .py-\[0\.55rem\] {
     padding-block: 0.55rem;
   }
@@ -523,20 +479,14 @@
   .py-figma-xl {
     padding-block: var(--figma-spacing-xl);
   }
-  .pt-2 {
-    padding-top: calc(var(--spacing) * 2);
-  }
-  .pt-3 {
-    padding-top: calc(var(--spacing) * 3);
-  }
-  .pt-4 {
-    padding-top: calc(var(--spacing) * 4);
-  }
-  .pb-2-safe {
-    padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px));
+  .pt-figma-xl {
+    padding-top: var(--figma-spacing-xl);
   }
   .pb-actions-card {
     padding-bottom: calc( var(--actions-height) + var(--figma-spacing-xl) + var(--figma-spacing-md) + env(safe-area-inset-bottom, 0px) );
+  }
+  .pb-figma-safe-md {
+    padding-bottom: calc(var(--figma-spacing-md) + env(safe-area-inset-bottom, 0px));
   }
   .pb-safe {
     padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -556,6 +506,10 @@
   .font-sans {
     font-family: var(--font-sans);
   }
+  .text-figma-lg {
+    font-size: var(--text-figma-lg);
+    line-height: var(--tw-leading, var(--text-figma-lg--line-height));
+  }
   .text-figma-md {
     font-size: var(--text-figma-md);
     line-height: var(--tw-leading, var(--text-figma-md--line-height));
@@ -564,10 +518,6 @@
     font-size: var(--text-figma-sm);
     line-height: var(--tw-leading, var(--text-figma-sm--line-height));
   }
-  .text-lg {
-    font-size: var(--text-lg);
-    line-height: var(--tw-leading, var(--text-lg--line-height));
-  }
   .text-sm {
     font-size: var(--text-sm);
     line-height: var(--tw-leading, var(--text-sm--line-height));
@@ -575,10 +525,6 @@
   .font-bold {
     --tw-font-weight: var(--font-weight-bold);
     font-weight: var(--font-weight-bold);
-  }
-  .font-medium {
-    --tw-font-weight: var(--font-weight-medium);
-    font-weight: var(--font-weight-medium);
   }
   .tracking-bttn {
     letter-spacing: 0.96px;

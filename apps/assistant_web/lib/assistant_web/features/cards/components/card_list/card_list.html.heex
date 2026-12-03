@@ -1,0 +1,55 @@
+<div class="flex w-full flex-col gap-figma-md">
+  <div class="flex w-full flex-col gap-figma-md bg-brand px-figma-lg pt-figma-xl">
+    <.link navigate="/" class="truncate font-sans text-figma-md text-secondary no-underline">
+      clinker
+    </.link>
+    
+    <form id={"#{@list_id}-tags"} phx-change="filter" phx-submit="filter">
+      <input
+        type="text"
+        name="tags"
+        value={@tag_draft}
+        placeholder="теги"
+        autocomplete="off"
+        class="w-full rounded-bttn-lg bg-primary px-figma-lg py-figma-sm font-sans text-figma-md text-secondary shadow-input outline-none placeholder:text-secondary"
+      />
+    </form>
+  </div>
+  
+  <div id={"#{@list_id}-list"} class="flex flex-col gap-figma-sm px-figma-lg pb-safe">
+    <.async_result :let={cards} assign={@cards}>
+      <:loading>Загрузка</:loading>
+      
+      <:failed>Не удалось прочитать карточки</:failed>
+      
+      <p :if={cards == :unavailable} id={"#{@list_id}-status"} class="py-figma-sm text-reason">
+        Хранилище недоступно
+      </p>
+      
+      <p :if={cards == {:cards, []}} class="py-figma-sm font-sans text-figma-md text-secondary">
+        Пока пусто
+      </p>
+      
+      <div :if={match?({:cards, [_ | _]}, cards)} class="flex flex-col gap-figma-sm">
+        <.link
+          :for={card <- elem(cards, 1)}
+          id={"#{@list_id}-#{card.slug}"}
+          navigate={"/cards/" <> card.slug}
+          class={[
+            "block rounded-bttn-md px-figma-sm py-figma-sm no-underline",
+            card.slug == @slug && "bg-primary"
+          ]}
+        >
+          <span class="block truncate font-sans text-figma-md text-secondary">
+            {card.title || card.slug}
+          </span>
+          
+          <span class="block truncate font-sans text-figma-sm text-secondary">
+            {card.slug} {card.source} {Enum.join(card.tags, " ")}
+            <span :if={card.broken}>битый</span>
+          </span>
+        </.link>
+      </div>
+    </.async_result>
+  </div>
+</div>

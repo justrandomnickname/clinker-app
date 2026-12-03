@@ -11,6 +11,7 @@ defmodule AssistantWeb.Features.Cards.Pages.CardsLive.Request do
       tags: [],
       tag_draft: "",
       slug: nil,
+      menu: false,
       list_token: 0,
       card_token: 0,
       cards: Phoenix.LiveView.AsyncResult.loading(),
@@ -21,8 +22,12 @@ defmodule AssistantWeb.Features.Cards.Pages.CardsLive.Request do
   def open(socket, params) do
     slug = params["slug"]
     slug = if is_binary(slug) and slug != "", do: slug, else: nil
-    socket = assign(socket, :slug, slug)
-    socket = reload(socket)
+
+    socket =
+      socket
+      |> Screen.close_menu()
+      |> assign(:slug, slug)
+      |> reload()
 
     if slug do
       load_card(socket, slug)

@@ -5,6 +5,10 @@ defmodule AssistantWeb.Features.Cards.Pages.CardsLive.Screen do
 
   def deliver(socket, _message), do: socket
 
+  def open_menu(socket), do: assign(socket, :menu, true)
+
+  def close_menu(socket), do: assign(socket, :menu, false)
+
   def put_cards(socket, {:ok, cards}) do
     assign(socket, :cards, AsyncResult.ok(socket.assigns.cards, {:cards, cards}))
   end
