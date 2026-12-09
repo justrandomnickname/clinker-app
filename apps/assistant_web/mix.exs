@@ -31,6 +31,7 @@ defmodule AssistantWeb.MixProject do
       {:jason, "~> 1.4"},
       {:lazy_html, ">= 0.1.0", only: :test},
       {:mdex, "~> 0.14"},
+      {:mdex_katex, "~> 0.3"},
       {:tailwind, "~> 0.3", runtime: Mix.env() == :dev}
     ]
   end

@@ -72,3 +72,14 @@
   font-size: inherit;
   line-height: inherit;
 }
+
+.markdown .katex-block {
+  overflow-x: auto;
+}
+
+.markdown .katex-inline {
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  vertical-align: middle;
+}

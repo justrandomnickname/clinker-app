@@ -50,6 +50,7 @@
         </article>
         <Markdown.markdown
           :if={message.content != ""}
+          id={"math-#{message.id}"}
           source={message.content}
           class="chat-copy w-full"
         />

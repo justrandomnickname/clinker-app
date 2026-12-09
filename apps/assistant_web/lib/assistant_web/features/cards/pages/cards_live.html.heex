@@ -47,6 +47,7 @@
                <pre :if={card.broken} class="w-full whitespace-pre-wrap break-words">{card.body}</pre>
               <Markdown.markdown
                 :if={!card.broken}
+                id="card-math"
                 source={Log.linked(card.body)}
                 class="w-full"
               />
