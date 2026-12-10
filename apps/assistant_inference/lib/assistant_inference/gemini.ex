@@ -93,7 +93,9 @@ defmodule AssistantInference.Gemini do
   defp body(%{system: system, contents: contents} = request) do
     payload = %{
       "contents" => contents,
-      "generationConfig" => %{"thinkingConfig" => %{"includeThoughts" => true}}
+      "generationConfig" => %{
+        "thinkingConfig" => %{"includeThoughts" => true, "thinkingLevel" => "MEDIUM"}
+      }
     }
 
     payload =

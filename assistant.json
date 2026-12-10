@@ -5,7 +5,7 @@
   "num_ctx": 8192,
   "keep_alive": -1,
   "think": false,
-  "gemini_model": "gemini-3.8-flash",
+  "gemini_model": "gemini-4-hydrogen",
   "system_prompt_path": "prompts/system.md",
   "host": "127.0.0.1",
   "port": 4000
